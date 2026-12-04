@@ -12,7 +12,7 @@ var sandbox = {
   ALL_APPS_ID: 'all-apps', openApps: function () { allApps++; },
   Z: {TOP: 1, SHELF: 2}, st: {zone: 1, top: 3}, topButtons: []
 };
-['inputByKey', 'liveTV', 'boxTV', 'boxLabel', 'topCandidates', 'topKeys', 'launcher', 'tvSettings', 'activate'].forEach(function (name) {
+['inputByKey', 'liveTV', 'boxKey', 'boxTV', 'boxLabel', 'topCandidates', 'topKeys', 'launcher', 'tvSettings', 'activate'].forEach(function (name) {
   var code = source.match(new RegExp('^  function ' + name + '\\([^]*?^  }', 'm'));
   assert(code, name + ' must exist');
   vm.runInNewContext(code[0], sandbox);
