@@ -82,7 +82,6 @@ The customized 1.4 APK was then built using the recovered original signing key a
 uninstalling. The installed APK's SHA-256 matched the build, and the home activity and screensaver remained selected.
 The private installation record is `.local/installed-build.json`; the previous APK is `.local/tv-before-update.apk`.
 
-
 ## Release update on 2026-11-13
 
 Merged published upstream `v1.5.0` (`0e33f16`) into `main`, starting from `1bced2b`.
@@ -92,3 +91,30 @@ Windows checks now include NetPicture tests; translation catalogues stay LF thro
 by upstream's translation check. The full `tools/local.ps1` check passed: Android build, remote/order/status/network
 picture tests, all translations, web preferences/fork controls, LG/Samsung packages and old-TV syntax/CSS checks.
 This source update does not install anything on the TV; its last verified installation remains the customized 1.4.
+
+## Release update on 2026-12-04
+
+Merged published upstream `v2.0.0` (`eb943af`) into `main` at `60fab42`, after the owner reported the new release
+and chose the full update (merge, build and install). No `upstream/main` was fetched or merged.
+
+Conflicts kept the fork's customizations next to 2.0:
+- `HomeApps`/`HomeView`: the configurable top buttons now offer TV Settings beside 2.0's Bluetooth; the All Apps
+  shelf shortcut resolves together with 2.0's shelf inputs (`ShelfKeys`) in `shelf()`, `onShelf()`, `toggleShelf()`
+  and the shelf editor, and still counts toward the shelf limit.
+- `SettingsActivity`: the shelf editor lists an app that launches, the All Apps shortcut, or an input the TV lists.
+- `web/home.js`: the configurable top row still draws any number of chosen buttons, now positioned by 2.0's
+  `placeButtons()` so the small clock has room; the All Apps shortcut stays in `pickShelf()`. `topCandidates()` uses
+  2.0's `boxKey()`, and `tests/ForkControlsTest.js` extracts it with the other functions.
+- `web/data.js`, `tools/check.sh`, `tools/test-web.sh`: union of the fork's entries and 2.0's (deduped shelf,
+  `test-shelf.sh`, the new web tests).
+
+The full `tools/local.ps1` check passed (Android build, Java tests, all translations, the web tests, LG/Samsung
+packages), and `tools/test-shelf.sh` passed separately (1775 assertions). The installable `FreeMyTV.apk` was built
+with the original key and the owner's settings: `versionName=2.0`, `versionCode=7`, SHA-256
+`1E1408B1CCAD39B529D6BDAA6CAB4DA49E9E0A75551944A698DEA2FAA574B206`.
+
+Installed over 1.5 on the TCL (192.168.3.4:5555) with `adb install -r`: the certificate matched the previous APK,
+the installed APK's SHA-256 matched the build, the launcher and screensaver were unchanged, and `APP_AUTO_START` was
+granted (this firmware has no `AUTO_START`). Twitch was in front and was left alone, so the new home screen had not
+been looked at yet. Backup: `.local/tv-before-v2.0.0.apk`; installed copy: `.local/tv-after-v2.0.0.apk`; record:
+`.local/installed-build.json`.
