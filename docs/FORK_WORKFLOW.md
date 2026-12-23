@@ -133,4 +133,11 @@ The full `tools/local.ps1` check passed (Android build, Java tests, all translat
 packages), and `tools/test-shelf.sh` passed separately (1775 assertions). The installable `FreeMyTV.apk` was built
 with the original key and the owner's settings: `versionName=2.1`, `versionCode=8`, SHA-256
 `086977A4F9E09A55EC83C4AB79B5C7F2077C815D316C9FD4094444E24C8A356D`; its signing certificate matches the previous
-installed 2.0 APK. It has not been installed on the TV.
+installed 2.0 APK.
+
+Installed over 2.0 on the TCL (192.168.3.4:5555) at the owner's request with `adb install -r`: the installed APK's
+SHA-256 matched the build, the signing certificate matched the previous APK, `io.freemytv/.HomeActivity` stayed the
+default home, the screensaver stayed `io.freemytv/io.freemytv.ScreensaverAlone`, and `APP_AUTO_START` stayed allowed.
+Twitch was in front and was left alone, so the new home screen had not been looked at yet. Backup:
+`.local/tv-before-v2.1.0.apk`; installed copy: `.local/tv-after-v2.1.0.apk`; record: `.local/installed-build.json`;
+previous record: `.local/installed-build-v2.0.0.json`.
