@@ -118,3 +118,19 @@ the installed APK's SHA-256 matched the build, the launcher and screensaver were
 granted (this firmware has no `AUTO_START`). Twitch was in front and was left alone, so the new home screen had not
 been looked at yet. Backup: `.local/tv-before-v2.0.0.apk`; installed copy: `.local/tv-after-v2.0.0.apk`; record:
 `.local/installed-build.json`.
+
+## Release update on 2026-12-24
+
+Merged published upstream `v2.1.0` (`758da1d`) into `main` at `34e579f`, after the owner reported the new release
+and asked to rebuild. No `upstream/main` was fetched or merged, and nothing was installed on the TV.
+
+The only conflict was `web/home.js`: the settings list keeps both the fork's `Top Buttons` row and 2.1's LG
+`Return to Free My TV` row, and the top-row focus code (`renderTop`, shelf to top, left/right in `Z.TOP`) uses 2.1's
+`tabsOn()` together with the fork's configurable top button count. Other fork customizations (All Apps shelf
+shortcut, top-button editor, unified status icons with VPN) merged cleanly.
+
+The full `tools/local.ps1` check passed (Android build, Java tests, all translations, the web tests, LG/Samsung
+packages), and `tools/test-shelf.sh` passed separately (1775 assertions). The installable `FreeMyTV.apk` was built
+with the original key and the owner's settings: `versionName=2.1`, `versionCode=8`, SHA-256
+`086977A4F9E09A55EC83C4AB79B5C7F2077C815D316C9FD4094444E24C8A356D`; its signing certificate matches the previous
+installed 2.0 APK. It has not been installed on the TV.
